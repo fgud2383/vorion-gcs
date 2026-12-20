@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Uçuş Havası" />
+  <meta name="description" content="İHA ve drone pilotları için 48 saatlik rüzgâr, hamle, yağış, Kp indeksi ve GNSS görünür uydu uçuş uygunluk paneli." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Lunar Uçuş Havası — İHA Hava &amp; Hava Sahası</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./icon.svg" alt="Lunar Uçuş Havası" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">LUNAR <span class="accent">GCS</span></span>
+            <span class="brand-sub">Uçuş Havası · Mobil</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnInstallPwa" class="btn btn-ghost btn-sm hidden" type="button" title="Telefona Yükle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Yükle</span>
+          </button>
+          <button id="btnRefresh" class="btn btn-icon" type="button" aria-label="Verileri Yenile" title="Verileri Yenile">
+            <svg id="refreshIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Location & Altitude Band Toolbar -->
+      <section class="toolbar-card" aria-label="Konum ve Rüzgâr Bandı">
+        <div class="location-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              id="citySearch"
+              type="search"
+              placeholder="Şehir, ilçe veya enlem,boylam ara..."
+              autocomplete="off"
+              aria-label="Konum ara"
+            />
+            <div id="searchResults" class="search-dropdown hidden" role="listbox"></div>
+          </div>
+          <button id="btnGps" class="btn btn-primary" type="button" title="GPS Konumunu Kullan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>Konumum</span>
+          </button>
+        </div>
+
+        <div class="meta-row">
+          <div class="location-badge">
+            <span class="loc-dot"></span>
+            <span id="locationName">İstanbul, TR</span>
+            <span id="locationCoords" class="coords">41.0082°N, 28.9784°E</span>
+          </div>
+          <div class="band-selector" role="group" aria-label="Rüzgâr yüksekliği bandı">
+            <span class="band-label">Rüzgâr bandı:</span>
+            <button type="button" class="band-btn" data-band="10">10 m</button>
+            <button type="button" class="band-btn active" data-band="80">80 m</button>
+            <button type="button" class="band-btn" data-band="120">120 m</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Suitability Banner ("Uçuş havası ve hava sahası") -->
+      <section class="status-card" id="statusCard" aria-live="polite">
+        <div class="status-header">
+          <div>
+            <h1 class="status-title">Uçuş havası ve hava sahası</h1>
+            <p class="status-subtitle">Seçili konuma göre meteoroloji, Kp, GNSS uydu ve hava sahası özeti</p>
+          </div>
+          <span id="lastUpdated" class="updated-pill">Yükleniyor...</span>
+        </div>
+
+        <div class="verdict-box" id="verdictBox">
+          <div class="verdict-top">
+            <div id="verdictPill" class="verdict-pill loading">
+              <span class="pill-dot"></span>
+              <span id="verdictLabel">Değerlendiriliyor...</span>
+            </div>
+            <div class="verdict-meta">
+              Seçilen rüzgâr bandı: <strong id="selectedBandText">80 m</strong>
+            </div>
+          </div>
+          <p id="verdictSummary" class="verdict-summary">Canlı meteoroloji, Kp indeksi ve GNSS uydu verileri alınıyor...</p>
+          <ul id="violationList" class="violation-list hidden"></ul>
+        </div>
+
+        <!-- Regulatory Advisory Footer Bar -->
+        <div class="advisory-bar">
+          <div class="advisory-text">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Öneridir, resmi değildir. Uçmadan önce bulunduğun ülkenin havacılık otoritesini ve NOTAM'ları kontrol et.</span>
+          </div>
+          <a href="https://iha.shgm.gov.tr/" target="_blank" rel="noopener noreferrer" class="shgm-link">
+            SHGM İHA
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Live Metric Cards Grid -->
+      <section class="metrics-section" aria-label="Anlık Uçuş Ölçümleri">
+        <div class="metrics-grid" id="metricsGrid">
+          <!-- Wind 10m -->
+          <article class="metric-card" id="cardWind10">
+            <div class="metric-top">
+              <span class="metric-label">Rüzgâr 10 m</span>
+              <span class="metric-tag" id="tagWind10">Yüzey</span>
+            </div>
+            <div class="metric-value" id="valWind10">-- m/s</div>
+            <div class="metric-sub" id="subWind10">Yön: --</div>
+          </article>
+
+          <!-- Wind 80m -->
+          <article class="metric-card active-band" id="cardWind80">
+            <div class="metric-top">
+              <span class="metric-label">Rüzgâr 80 m</span>
+              <span class="metric-tag" id="tagWind80">Seçili</span>
+            </div>
+            <div class="metric-value" id="valWind80">-- m/s</div>
+            <div class="metric-sub" id="subWind80">Yön: --</div>
+          </article>
+
+          <!-- Wind 120m -->
+          <article class="metric-card" id="cardWind120">
+            <div class="metric-top">
+              <span class="metric-label">Rüzgâr 120 m</span>
+              <span class="metric-tag" id="tagWind120">İrtifa</span>
+            </div>
+            <div class="metric-value" id="valWind120">-- m/s</div>
+            <div class="metric-sub" id="subWind120">Yön: --</div>
+          </article>
+
+          <!-- Wind Gusts -->
+          <article class="metric-card" id="cardGust">
+            <div class="metric-top">
+              <span class="metric-label">Hamle (Gust)</span>
+              <span class="metric-status" id="stGust"></span>
+            </div>
+            <div class="metric-value" id="valGust">-- m/s</div>
+            <div class="metric-sub" id="subGust">Limit: ≤ 14.0 m/s</div>
+          </article>
+
+          <!-- Temperature -->
+          <article class="metric-card" id="cardTemp">
+            <div class="metric-top">
+              <span class="metric-label">Sıcaklık</span>
+              <span class="metric-status" id="stTemp"></span>
+            </div>
+            <div class="metric-value" id="valTemp">-- °C</div>
+            <div class="metric-sub" id="subTemp">Aralık: -5 .. 40 °C</div>
+          </article>
+
+          <!-- Visibility -->
+          <article class="metric-card" id="cardVis">
+            <div class="metric-top">
+              <span class="metric-label">Görüş</span>
+              <span class="metric-status" id="stVis"></span>
+            </div>
+            <div class="metric-value" id="valVis">-- km</div>
+            <div class="metric-sub" id="subVis">Min: 3000 m</div>
+          </article>
+
+          <!-- Precipitation -->
+          <article class="metric-card" id="cardPrecip">
+            <div class="metric-top">
+              <span class="metric-label">Yağış ihtimali</span>
+              <span class="metric-status" id="stPrecip"></span>
+            </div>
+            <div class="metric-value" id="valPrecip">--%</div>
+            <div class="metric-sub" id="subPrecip">0.0 mm · Bulut: --%</div>
+          </article>
+
+          <!-- Kp Index -->
+          <article class="metric-card" id="cardKp">
+            <div class="metric-top">
+              <span class="metric-label">Kp indeksi</span>
+              <span class="metric-status" id="stKp"></span>
+            </div>
+            <div class="metric-value" id="valKp">--</div>
+            <div class="metric-sub" id="subKp">NOAA SWPC · Limit ≤ 5.0</div>
+          </article>
+
+          <!-- Visible GNSS Satellites -->
+          <article class="metric-card metric-card-wide" id="cardSat">
+            <div class="metric-top">
+              <span class="metric-label">Görünür uydu (GNSS)</span>
+              <span class="metric-status" id="stSat"></span>
+            </div>
+            <div class="metric-value" id="valSat">--</div>
+            <div class="metric-sub" id="subSat">GPS -- · GLO -- · GAL -- · BDS --</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Custom Pilot Limits Panel ("Senin limitlerin") -->
+      <section class="panel-card" aria-label="Uçuş Limitleri">
+        <button type="button" class="panel-header-btn" id="btnToggleLimits" aria-expanded="true">
+          <div class="panel-title-group">
+            <h2 class="panel-title">Senin limitlerin</h2>
+            <span class="panel-hint">Değiştirdiğinde anlık durum ve 48 saatlik tablo otomatik güncellenir</span>
+          </div>
+          <svg class="chevron" id="limitsChevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="panel-body" id="limitsBody">
+          <div class="preset-row" role="group" aria-label="Hazır İHA Profilleri">
+            <button type="button" class="preset-chip" data-preset="mini">Mini / Hobi</button>
+            <button type="button" class="preset-chip active" data-preset="standard">Standart Multirotor</button>
+            <button type="button" class="preset-chip" data-preset="fixed">Sabit Kanat / Pro</button>
+            <button type="button" class="preset-chip preset-reset" id="btnResetLimits">Varsayılan</button>
+          </div>
+
+          <div class="limits-grid">
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Maks rüzgâr</span>
+                <span class="limit-unit">m/s (seçili bant)</span>
+              </div>
+              <input type="number" id="limMaxWind" step="0.5" min="1" max="40" value="10.0" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Maks hamle</span>
+                <span class="limit-unit">m/s</span>
+              </div>
+              <input type="number" id="limMaxGust" step="0.5" min="1" max="50" value="14.0" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Min sıcaklık</span>
+                <span class="limit-unit">°C</span>
+              </div>
+              <input type="number" id="limMinTemp" step="1" min="-40" max="30" value="-5.0" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Maks sıcaklık</span>
+                <span class="limit-unit">°C</span>
+              </div>
+              <input type="number" id="limMaxTemp" step="1" min="0" max="60" value="40.0" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Min görüş</span>
+                <span class="limit-unit">m</span>
+              </div>
+              <input type="number" id="limMinVis" step="500" min="500" max="20000" value="3000" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Maks yağış ihtimali</span>
+                <span class="limit-unit">%</span>
+              </div>
+              <input type="number" id="limMaxPrecip" step="5" min="0" max="100" value="30" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Maks Kp</span>
+                <span class="limit-unit">0 – 9</span>
+              </div>
+              <input type="number" id="limMaxKp" step="0.5" min="1" max="9" value="5.0" />
+            </label>
+
+            <label class="limit-row">
+              <div class="limit-info">
+                <span class="limit-name">Min görünür uydu</span>
+                <span class="limit-unit">adet</span>
+              </div>
+              <input type="number" id="limMinSat" step="1" min="4" max="40" value="8" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 48-Hour Hourly Forecast Table -->
+      <section class="panel-card" aria-label="48 Saatlik Tahmin">
+        <div class="forecast-header">
+          <div>
+            <h2 class="panel-title">Saatlik tahmin (48 sa)</h2>
+            <p class="panel-hint" id="forecastSummary">Önümüzdeki 48 saat analiz ediliyor...</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Tahmin Filtresi">
+            <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
+            <button type="button" class="filter-btn" data-filter="go">Uygun</button>
+            <button type="button" class="filter-btn" data-filter="nogo">Uygun değil</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="forecast-table">
+            <thead>
+              <tr>
+                <th class="sticky-col">Saat</th>
+                <th>Durum</th>
+                <th id="thWind">Rüzgâr (80m)</th>
+                <th>Hamle</th>
+                <th>Sıcaklık</th>
+                <th>Yağış</th>
+                <th>Görüş</th>
+                <th>Kp</th>
+                <th>Uydu</th>
+              </tr>
+            </thead>
+            <tbody id="forecastTbody">
+              <tr>
+                <td colspan="9" class="table-empty">48 saatlik veriler yükleniyor...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>Meteoroloji: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Jeomanyetik Kp: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · GNSS: Yörünge modeli (≥10° elevasyon)</p>
+        <p class="footer-note">Açık kaynak mobil İHA uçuş uygunluk aracı · Son karar her zaman pilota aittir.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Hour Detail Modal (tap any row on mobile/desktop) -->
+  <div id="hourModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Saat Detayı</h3>
+        <button type="button" class="btn btn-icon" id="btnCloseModal" aria-label="Kapat">✕</button>
+      </div>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Lunar Uçuş Havası — İHA Hava & Hava Sahası",
+  "short_name": "Uçuş Havası",
+  "description": "İHA ve drone pilotları için 48 saatlik rüzgâr, hamle, yağış, Kp indeksi ve GNSS uydu uçuş uygunluk paneli.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
