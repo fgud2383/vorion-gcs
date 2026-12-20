@@ -309,16 +309,27 @@
       const res = await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json');
       if (!res.ok) throw new Error(`NOAA HTTP ${res.status}`);
       const rows = await res.json();
-      // Row 0 is header: ["time_tag", "kp", "observed", "noaa_scale"]
       const entries = [];
-      for (let i = 1; i < rows.length; i++) {
-        const [timeTag, kpStr, observed] = rows[i];
-        const ts = Date.parse(timeTag.replace(' ', 'T') + 'Z');
-        const kp = parseFloat(kpStr);
+      for (let i = 0; i < rows.length; i++) {
+        const item = rows[i];
+        let timeTag, kpVal, observed;
+        if (Array.isArray(item)) {
+          if (i === 0 && item[0] === 'time_tag') continue;
+          [timeTag, kpVal, observed] = item;
+        } else if (item && typeof item === 'object') {
+          timeTag = item.time_tag;
+          kpVal = item.kp ?? item.kp_index;
+          observed = item.observed;
+        }
+        if (!timeTag) continue;
+        const iso = String(timeTag).includes('T') ? String(timeTag) : String(timeTag).replace(' ', 'T') + 'Z';
+        const ts = Date.parse(iso.endsWith('Z') ? iso : iso + 'Z');
+        const kp = parseFloat(kpVal);
         if (!Number.isNaN(ts) && !Number.isNaN(kp)) {
           entries.push({ ts, kp, observed });
         }
       }
+      if (!entries.length) throw new Error('Empty NOAA Kp feed');
       state.kpSource = 'NOAA SWPC';
       return entries;
     } catch {
