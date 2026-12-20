@@ -1,11 +1,14 @@
-const CACHE_NAME = 'vorion-gcs-v2';
+const CACHE_NAME = 'vorion-gcs-v3';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -28,7 +31,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Always fetch live weather / Kp APIs from network
   if (
     url.hostname.includes('open-meteo.com') ||
     url.hostname.includes('noaa.gov')

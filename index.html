@@ -7,11 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vorion GCS" />
-  <meta name="description" content="Vorion GCS — İHA ve drone pilotları için 48 saatlik rüzgâr, hamle, yağış, Kp indeksi ve GNSS görünür uydu uçuş uygunluk paneli." />
+  <meta name="description" content="Vorion GCS — İHA ve drone pilotları için 7 günlük rüzgâr, hamle, yağış, Kp indeksi, GNSS uydu ve havacılık tesisleri uçuş uygunluk paneli." />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Vorion GCS — İHA Uçuş Havası &amp; Hava Sahası</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <title>Vorion GCS — 7 Günlük İHA Uçuş Havası &amp; Hava Sahası</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -20,15 +21,15 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
-          <img src="./icon.svg" alt="Vorion GCS" class="brand-logo" />
+          <img src="./icons/icon-192.png" onerror="this.src='./icon.svg'" alt="Vorion GCS Logo" class="brand-logo" />
           <div class="brand-text">
             <span class="brand-name">VORION <span class="accent">GCS</span></span>
-            <span class="brand-sub">Uçuş Havası · Mobil</span>
+            <span class="brand-sub">7 Günlük Uçuş Havası · PC &amp; Mobil</span>
           </div>
         </div>
         <div class="topbar-actions">
-          <button id="btnInstallPwa" class="btn btn-ghost btn-sm hidden" type="button" title="Telefona Yükle">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <button id="btnInstallPwa" class="btn btn-primary btn-sm" type="button" title="PC veya Telefona Yükle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Yükle</span>
           </button>
           <button id="btnRefresh" class="btn btn-icon" type="button" aria-label="Verileri Yenile" title="Verileri Yenile">
@@ -39,17 +40,17 @@
     </header>
 
     <main class="main-content">
-      <!-- Location & Altitude Band Toolbar -->
-      <section class="toolbar-card" aria-label="Konum ve Rüzgâr Bandı">
+      <!-- Location, Facilities & Altitude Band Toolbar -->
+      <section class="toolbar-card" aria-label="Konum, Tesisler ve Rüzgâr Bandı">
         <div class="location-row">
           <div class="search-wrap">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input
               id="citySearch"
               type="search"
-              placeholder="Şehir, ilçe veya enlem,boylam ara..."
+              placeholder="Tesis, şehir, ilçe veya enlem,boylam ara..."
               autocomplete="off"
-              aria-label="Konum ara"
+              aria-label="Konum veya tesis ara"
             />
             <div id="searchResults" class="search-dropdown hidden" role="listbox"></div>
           </div>
@@ -59,11 +60,23 @@
           </button>
         </div>
 
+        <!-- Aviation Facilities Quick Bar -->
+        <div class="facilities-bar">
+          <div class="facilities-head">
+            <span class="facilities-label">✈ Havacılık Tesisleri &amp; Pistler</span>
+            <div class="facilities-actions">
+              <button type="button" id="btnSaveFav" class="link-btn" title="Mevcut konumu favorilere ekle">+ Konumu Kaydet</button>
+              <button type="button" id="btnAllFacilities" class="link-btn accent-link">Tüm Tesisler</button>
+            </div>
+          </div>
+          <div class="facilities-chips" id="facilitiesChips" role="list"></div>
+        </div>
+
         <div class="meta-row">
           <div class="location-badge">
             <span class="loc-dot"></span>
-            <span id="locationName">İstanbul, TR</span>
-            <span id="locationCoords" class="coords">41.0082°N, 28.9784°E</span>
+            <span id="locationName">Manisa Havacılık Sporları Tesisi</span>
+            <span id="locationCoords" class="coords">38.6630°N, 27.4450°E</span>
           </div>
           <div class="band-selector" role="group" aria-label="Rüzgâr yüksekliği bandı">
             <span class="band-label">Rüzgâr bandı:</span>
@@ -79,7 +92,7 @@
         <div class="status-header">
           <div>
             <h1 class="status-title">Uçuş havası ve hava sahası</h1>
-            <p class="status-subtitle">Seçili konuma göre meteoroloji, Kp, GNSS uydu ve hava sahası özeti</p>
+            <p class="status-subtitle">Seçili tesis / konuma göre 7 günlük meteoroloji, Kp, GNSS uydu ve hava sahası özeti</p>
           </div>
           <span id="lastUpdated" class="updated-pill">Yükleniyor...</span>
         </div>
@@ -206,17 +219,32 @@
         </div>
       </section>
 
+      <!-- 7-Day Daily Overview Strip -->
+      <section class="panel-card" aria-label="7 Günlük Uçuş Özeti">
+        <div class="daily-header">
+          <div>
+            <h2 class="panel-title">7 Günlük Uçuş Özeti</h2>
+            <p class="panel-hint">Bir güne dokunarak o günün saatlik uçuş penceresini filtrele</p>
+          </div>
+          <div class="range-pills" role="group" aria-label="Saatlik tablo aralığı">
+            <button type="button" class="range-btn active" data-range="48h">48 sa</button>
+            <button type="button" class="range-btn" data-range="7d">7 gün (168 sa)</button>
+          </div>
+        </div>
+        <div class="daily-strip" id="dailyStrip"></div>
+      </section>
+
       <!-- Custom Pilot Limits Panel ("Senin limitlerin") -->
       <section class="panel-card" aria-label="Uçuş Limitleri">
-        <button type="button" class="panel-header-btn" id="btnToggleLimits" aria-expanded="true">
+        <button type="button" class="panel-header-btn" id="btnToggleLimits" aria-expanded="false">
           <div class="panel-title-group">
             <h2 class="panel-title">Senin limitlerin</h2>
-            <span class="panel-hint">Değiştirdiğinde anlık durum ve 48 saatlik tablo otomatik güncellenir</span>
+            <span class="panel-hint">Değiştirdiğinde anlık durum, 7 günlük özet ve saatlik tablo otomatik güncellenir</span>
           </div>
-          <svg class="chevron" id="limitsChevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg class="chevron collapsed" id="limitsChevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
-        <div class="panel-body" id="limitsBody">
+        <div class="panel-body hidden" id="limitsBody">
           <div class="preset-row" role="group" aria-label="Hazır İHA Profilleri">
             <button type="button" class="preset-chip" data-preset="mini">Mini / Hobi</button>
             <button type="button" class="preset-chip active" data-preset="standard">Standart Multirotor</button>
@@ -292,12 +320,12 @@
         </div>
       </section>
 
-      <!-- 48-Hour Hourly Forecast Table -->
-      <section class="panel-card" aria-label="48 Saatlik Tahmin">
+      <!-- Hourly Forecast Table (48h / 7-day / Selected Day) -->
+      <section class="panel-card" aria-label="Saatlik Tahmin">
         <div class="forecast-header">
           <div>
-            <h2 class="panel-title">Saatlik tahmin (48 sa)</h2>
-            <p class="panel-hint" id="forecastSummary">Önümüzdeki 48 saat analiz ediliyor...</p>
+            <h2 class="panel-title" id="forecastTitle">Saatlik tahmin (48 sa)</h2>
+            <p class="panel-hint" id="forecastSummary">7 günlük veriler analiz ediliyor...</p>
           </div>
           <div class="filter-pills" role="group" aria-label="Tahmin Filtresi">
             <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
@@ -323,7 +351,7 @@
             </thead>
             <tbody id="forecastTbody">
               <tr>
-                <td colspan="9" class="table-empty">48 saatlik veriler yükleniyor...</td>
+                <td colspan="9" class="table-empty">7 günlük saatlik veriler yükleniyor...</td>
               </tr>
             </tbody>
           </table>
@@ -331,13 +359,13 @@
       </section>
 
       <footer class="app-footer">
-        <p>Meteoroloji: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Jeomanyetik Kp: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · GNSS: Yörünge modeli (≥10° elevasyon)</p>
-        <p class="footer-note">Vorion GCS · Açık kaynak mobil İHA uçuş uygunluk aracı · Son karar her zaman pilota aittir.</p>
+        <p>Meteoroloji: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo (7 gün)</a> · Jeomanyetik Kp: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · GNSS: Yörünge modeli (≥10° elevasyon)</p>
+        <p class="footer-note">Vorion GCS v1.0 · Açık kaynak PC &amp; Mobil İHA uçuş uygunluk aracı · Son karar her zaman pilota aittir.</p>
       </footer>
     </main>
   </div>
 
-  <!-- Hour Detail Modal (tap any row on mobile/desktop) -->
+  <!-- Hour Detail Modal -->
   <div id="hourModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -345,6 +373,44 @@
         <button type="button" class="btn btn-icon" id="btnCloseModal" aria-label="Kapat">✕</button>
       </div>
       <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- All Facilities Modal -->
+  <div id="facilitiesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="facModalTitle">
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-header">
+        <h3 id="facModalTitle">✈ Türkiye Havacılık Tesisleri &amp; Uçuş Pistleri</h3>
+        <button type="button" class="btn btn-icon" id="btnCloseFacModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-content">
+        <input id="facFilterInput" type="search" class="modal-search" placeholder="Tesis veya şehir filtrele (örn: Manisa, Eskişehir, THK)..." />
+        <div id="facModalList" class="fac-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal (PC & Phone) -->
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="instModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="instModalTitle">Vorion GCS — PC &amp; Telefon Kurulumu</h3>
+        <button type="button" class="btn btn-icon" id="btnCloseInstModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-content install-guide">
+        <div class="install-block">
+          <h4>💻 Windows / macOS / Linux (PC)</h4>
+          <p>Chrome veya Edge adres çubuğunun sağındaki <strong>Yükle (⊕)</strong> simgesine tıklayarak masaüstü uygulaması olarak kurabilir veya <a href="https://github.com/fgud2383/vorion-gcs/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> sayfasından Windows paketini indirebilirsin.</p>
+        </div>
+        <div class="install-block">
+          <h4>📱 Android (Chrome)</h4>
+          <p>Sağ üst <strong>⋮</strong> menüsünden <strong>Uygulamayı yükle</strong> veya <strong>Ana ekrana ekle</strong> seçeneğine dokun.</p>
+        </div>
+        <div class="install-block">
+          <h4>🍎 iPhone / iPad (Safari)</h4>
+          <p>Alt çubuktaki <strong>Paylaş</strong> simgesine dokun ve <strong>Ana Ekrana Ekle</strong>'yi seç.</p>
+        </div>
+      </div>
     </div>
   </div>
 

@@ -4,13 +4,128 @@
   const STORAGE_KEYS = {
     limits: 'vorion_gcs_limits_v1',
     location: 'vorion_gcs_location_v1',
-    band: 'vorion_gcs_band_v1'
+    band: 'vorion_gcs_band_v1',
+    favorites: 'vorion_gcs_favorites_v1'
   };
 
+  /* ============================================================
+   * Türkiye Havacılık Tesisleri & İHA / Model Uçak Pistleri
+   * ============================================================ */
+  const AVIATION_FACILITIES = [
+    {
+      id: 'manisa-havacilik',
+      short: 'Manisa Havacılık',
+      name: 'Manisa Havacılık Sporları Tesisi',
+      city: 'Şehzadeler / Manisa',
+      desc: 'Güzelköy Mah. · Sportif havacılık, İHA ve model uçuş alanı',
+      lat: 38.6630,
+      lon: 27.4450
+    },
+    {
+      id: 'manisa-spil',
+      short: 'Manisa Spil / Kırtık',
+      name: 'Manisa Spil Kırtık Uçuş Pisti',
+      city: 'Şehzadeler / Manisa',
+      desc: 'Spil Dağı etekleri · 300m sportif havacılık ve uçuş sahası',
+      lat: 38.6060,
+      lon: 27.4620
+    },
+    {
+      id: 'hezarfen',
+      short: 'Hezarfen',
+      name: 'İstanbul Hezarfen Havalimanı',
+      city: 'Çatalca / İstanbul',
+      desc: '05/23 asfalt pist (535m) · Genel & sportif havacılık merkezi',
+      lat: 41.1033,
+      lon: 28.5475
+    },
+    {
+      id: 'thk-inonu',
+      short: 'THK İnönü',
+      name: 'THK İnönü Havacılık Eğitim Merkezi',
+      city: 'İnönü / Eskişehir',
+      desc: '1200m & 900m çim pistler · Model uçak, planör ve İHA merkezi',
+      lat: 39.8211,
+      lon: 30.1180
+    },
+    {
+      id: 'sivrihisar',
+      short: 'Sivrihisar',
+      name: 'Sivrihisar Havacılık Merkezi (SHM)',
+      city: 'Sivrihisar / Eskişehir',
+      desc: 'Necati Artan Tesisleri · 1810m asfalt pist & hava parkı',
+      lat: 39.2997,
+      lon: 31.4939
+    },
+    {
+      id: 'selcuk-efes',
+      short: 'Selçuk Efes',
+      name: 'THK Selçuk Efes Havaalanı',
+      city: 'Selçuk / İzmir',
+      desc: '09/27 pisti · Ege bölgesi sportif havacılık ve uçuş meydanı',
+      lat: 37.9511,
+      lon: 27.3328
+    },
+    {
+      id: 'bursa-yunuseli',
+      short: 'Bursa Yunuseli',
+      name: 'Bursa Yunuseli Hava Kampüsü',
+      city: 'Osmangazi / Bursa',
+      desc: '09/27 pisti · Hava kampüsü ve model/İHA uçuş bölgesi',
+      lat: 40.2325,
+      lon: 29.0094
+    },
+    {
+      id: 'antalya-karain',
+      short: 'Antalya Karain',
+      name: 'THK Karain Havacılık Merkezi',
+      city: 'Döşemealtı / Antalya',
+      desc: '1000m çift asfalt pist · Akdeniz İHA & sportif havacılık',
+      lat: 37.0985,
+      lon: 30.6480
+    },
+    {
+      id: 'orhanli',
+      short: 'İstanbul Orhanlı',
+      name: 'Orhanlı Model Uçak Sahası',
+      city: 'Tuzla / İstanbul',
+      desc: 'Anadolu Yakası model uçak ve serbest uçuş bölgesi',
+      lat: 40.8920,
+      lon: 29.3650
+    },
+    {
+      id: 'ankara-golbasi',
+      short: 'Ankara Gölbaşı',
+      name: 'Ankara Gölbaşı Uçuş Sahası',
+      city: 'Gölbaşı / Ankara',
+      desc: 'Haymana yolu çevresi · Açık arazi İHA & model uçuş alanı',
+      lat: 39.7910,
+      lon: 32.8050
+    },
+    {
+      id: 'thk-turkkusu',
+      short: 'THK Türkkuşu',
+      name: 'THK Etimesgut / Türkkuşu Meydanı',
+      city: 'Etimesgut / Ankara',
+      desc: 'THK Genel Havacılık ve eğitim uçuş tesisleri',
+      lat: 39.9498,
+      lon: 32.6886
+    },
+    {
+      id: 'tekirdag-corlu',
+      short: 'Tekirdağ Çorlu',
+      name: 'Çorlu Havacılık & İHA Bölgesi',
+      city: 'Çorlu / Tekirdağ',
+      desc: 'Trakya açık hava test ve havacılık eğitim sahası',
+      lat: 41.1382,
+      lon: 27.9191
+    }
+  ];
+
   const DEFAULT_LOCATION = {
-    name: 'İstanbul, TR',
-    lat: 41.0082,
-    lon: 28.9784
+    name: AVIATION_FACILITIES[0].name,
+    lat: AVIATION_FACILITIES[0].lat,
+    lon: AVIATION_FACILITIES[0].lon
   };
 
   const PRESETS = {
@@ -51,14 +166,15 @@
     location: loadJSON(STORAGE_KEYS.location, DEFAULT_LOCATION),
     band: loadJSON(STORAGE_KEYS.band, 80),
     limits: loadJSON(STORAGE_KEYS.limits, { ...PRESETS.standard }),
+    favorites: loadJSON(STORAGE_KEYS.favorites, []),
     filter: 'all',
-    hourly: [],
+    rangeMode: '48h', // '48h' | '7d' | 'day:YYYY-MM-DD'
+    hourly: [],       // up to 168 hours (7 days)
     kpSource: 'NOAA SWPC',
     loading: false,
     deferredInstallPrompt: null
   };
 
-  // DOM helpers
   const $ = (id) => document.getElementById(id);
 
   const dom = {
@@ -68,6 +184,9 @@
     citySearch: $('citySearch'),
     searchResults: $('searchResults'),
     btnGps: $('btnGps'),
+    facilitiesChips: $('facilitiesChips'),
+    btnSaveFav: $('btnSaveFav'),
+    btnAllFacilities: $('btnAllFacilities'),
     locationName: $('locationName'),
     locationCoords: $('locationCoords'),
     lastUpdated: $('lastUpdated'),
@@ -122,6 +241,9 @@
     valSat: $('valSat'),
     subSat: $('subSat'),
 
+    // 7-day strip
+    dailyStrip: $('dailyStrip'),
+
     // Limits
     btnToggleLimits: $('btnToggleLimits'),
     limitsChevron: $('limitsChevron'),
@@ -137,15 +259,24 @@
     limMinSat: $('limMinSat'),
 
     // Forecast
+    forecastTitle: $('forecastTitle'),
     forecastSummary: $('forecastSummary'),
     thWind: $('thWind'),
     forecastTbody: $('forecastTbody'),
 
-    // Modal
+    // Modals
     hourModal: $('hourModal'),
     modalTitle: $('modalTitle'),
     modalContent: $('modalContent'),
-    btnCloseModal: $('btnCloseModal')
+    btnCloseModal: $('btnCloseModal'),
+
+    facilitiesModal: $('facilitiesModal'),
+    btnCloseFacModal: $('btnCloseFacModal'),
+    facFilterInput: $('facFilterInput'),
+    facModalList: $('facModalList'),
+
+    installModal: $('installModal'),
+    btnCloseInstModal: $('btnCloseInstModal')
   };
 
   function loadJSON(key, fallback) {
@@ -153,6 +284,7 @@
       const raw = localStorage.getItem(key);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
+      if (Array.isArray(fallback)) return Array.isArray(parsed) ? parsed : fallback;
       return parsed && typeof parsed === 'object' ? { ...fallback, ...parsed } : parsed;
     } catch {
       return fallback;
@@ -167,7 +299,6 @@
     }
   }
 
-  // Compass direction helper
   function degToCompass(deg) {
     if (deg == null || Number.isNaN(deg)) return '--';
     const dirs = ['K', 'KKD', 'KD', 'DKD', 'D', 'DGD', 'GD', 'GGD', 'G', 'GGB', 'GB', 'BGB', 'B', 'BKB', 'KB', 'KKB'];
@@ -189,10 +320,20 @@
     return 'G3+ Güçlü fırtına';
   }
 
+  function formatDayName(dateObj, idx) {
+    if (idx === 0) return 'Bugün';
+    if (idx === 1) return 'Yarın';
+    const days = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+    return days[dateObj.getDay()];
+  }
+
+  function formatShortDate(dateObj) {
+    const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    return `${dateObj.getDate()} ${months[dateObj.getMonth()]}`;
+  }
+
   /* ============================================================
    * Walker Constellation GNSS Visible Satellite Calculator
-   * Computes visible satellites (>= 10° elevation) for GPS,
-   * GLONASS, Galileo, and BeiDou MEO for any (lat, lon, date).
    * ============================================================ */
   const CONSTELLATIONS = [
     { name: 'gps', planes: 6, satsPerPlane: 5, incDeg: 55.0, periodMin: 717.97, altKm: 20200, phaseShift: 12 },
@@ -207,7 +348,6 @@
     const lat = latDeg * deg2rad;
     const lon = lonDeg * deg2rad;
 
-    // Observer ECEF unit & position
     const cosLat = Math.cos(lat);
     const sinLat = Math.sin(lat);
     const cosLon = Math.cos(lon);
@@ -216,9 +356,7 @@
     const obsY = R_EARTH * cosLat * sinLon;
     const obsZ = R_EARTH * sinLat;
 
-    // Time in minutes since J2000 epoch
     const tMin = (dateObj.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 60000;
-    // Greenwich Mean Sidereal Time (rad)
     const gmst = ((280.46061837 + 360.98564736629 * (tMin / 1440)) % 360) * deg2rad;
     const cosG = Math.cos(gmst);
     const sinG = Math.sin(gmst);
@@ -244,23 +382,19 @@
           const cosU = Math.cos(u);
           const sinU = Math.sin(u);
 
-          // ECI coordinates
           const xEci = r * (cosO * cosU - sinO * sinU * cosI);
           const yEci = r * (sinO * cosU + cosO * sinU * cosI);
           const zEci = r * (sinU * sinI);
 
-          // Rotate ECI -> ECEF by GMST
           const xEcef = xEci * cosG + yEci * sinG;
           const yEcef = -xEci * sinG + yEci * cosG;
           const zEcef = zEci;
 
-          // Vector from observer to satellite
           const dx = xEcef - obsX;
           const dy = yEcef - obsY;
           const dz = zEcef - obsZ;
           const dist = Math.hypot(dx, dy, dz);
 
-          // Local Up component
           const up = dx * cosLat * cosLon + dy * cosLat * sinLon + dz * sinLat;
           if (up / dist >= sinMask) {
             counts[c.name]++;
@@ -269,12 +403,11 @@
         }
       }
     }
-
     return counts;
   }
 
   /* ============================================================
-   * API Fetchers (Open-Meteo Weather & NOAA SWPC Planetary Kp)
+   * API Fetchers (Open-Meteo 7-Day Weather & NOAA SWPC Kp)
    * ============================================================ */
   async function fetchWeather(lat, lon) {
     const params = new URLSearchParams({
@@ -295,7 +428,7 @@
         'cloud_cover'
       ].join(','),
       wind_speed_unit: 'ms',
-      forecast_days: '3',
+      forecast_days: '8',
       timezone: 'auto'
     });
 
@@ -394,6 +527,60 @@
   }
 
   /* ============================================================
+   * Facilities Rendering
+   * ============================================================ */
+  function isCurrentLocation(lat, lon) {
+    return Math.abs(state.location.lat - lat) < 0.002 && Math.abs(state.location.lon - lon) < 0.002;
+  }
+
+  function renderFacilitiesChips() {
+    const allChips = [
+      ...state.favorites.map((f) => ({ ...f, isFav: true })),
+      ...AVIATION_FACILITIES.slice(0, 8)
+    ];
+
+    dom.facilitiesChips.innerHTML = allChips
+      .map((fac) => {
+        const active = isCurrentLocation(fac.lat, fac.lon) ? 'active' : '';
+        const favCls = fac.isFav ? 'fac-chip-fav' : '';
+        const icon = fac.isFav ? '★' : '✈';
+        return `<button type="button" class="fac-chip ${active} ${favCls}" data-lat="${fac.lat}" data-lon="${fac.lon}" data-name="${fac.name.replace(/"/g, '&quot;')}">${icon} ${fac.short || fac.name}</button>`;
+      })
+      .join('');
+  }
+
+  function renderFacilitiesModalList(filterText = '') {
+    const q = filterText.trim().toLowerCase();
+    const combined = [
+      ...state.favorites.map((f) => ({ ...f, city: 'Kayıtlı Konumum', desc: 'Özel kaydedilen uçuş noktası', isFav: true })),
+      ...AVIATION_FACILITIES
+    ];
+
+    const filtered = combined.filter(
+      (f) => !q || f.name.toLowerCase().includes(q) || f.city.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q)
+    );
+
+    if (!filtered.length) {
+      dom.facModalList.innerHTML = `<div class="table-empty">Eşleşen havacılık tesisi bulunamadı.</div>`;
+      return;
+    }
+
+    dom.facModalList.innerHTML = filtered
+      .map(
+        (fac) => `
+        <button type="button" class="fac-item" data-lat="${fac.lat}" data-lon="${fac.lon}" data-name="${fac.name.replace(/"/g, '&quot;')}">
+          <div>
+            <div class="fac-item-title">${fac.isFav ? '★ ' : '✈ '}${fac.name}</div>
+            <div class="fac-item-desc">${fac.city} · ${fac.desc}</div>
+          </div>
+          <span class="fac-item-coords">${fac.lat.toFixed(3)}, ${fac.lon.toFixed(3)}</span>
+        </button>
+      `
+      )
+      .join('');
+  }
+
+  /* ============================================================
    * Rendering
    * ============================================================ */
   function renderLocationHeader() {
@@ -406,7 +593,6 @@
       btn.classList.toggle('active', Number(btn.dataset.band) === state.band);
     });
 
-    // Highlight active altitude wind card
     [10, 80, 120].forEach((b) => {
       const card = dom[`cardWind${b}`];
       const tag = dom[`tagWind${b}`];
@@ -414,6 +600,57 @@
       card.classList.toggle('active-band', isSelected);
       tag.textContent = isSelected ? 'Seçili' : b === 10 ? 'Yüzey' : 'İrtifa';
     });
+
+    renderFacilitiesChips();
+  }
+
+  function renderDailyStrip() {
+    const dayMap = new Map();
+    for (const row of state.hourly) {
+      if (!dayMap.has(row.dateKey)) dayMap.set(row.dateKey, []);
+      dayMap.get(row.dateKey).push(row);
+    }
+
+    const days = Array.from(dayMap.entries()).slice(0, 7);
+    dom.dailyStrip.innerHTML = days
+      .map(([dateKey, rows], idx) => {
+        let goHours = 0;
+        let maxWind = 0;
+        let maxGust = 0;
+        let minTemp = Infinity;
+        let maxTemp = -Infinity;
+        let maxPrecip = 0;
+
+        for (const r of rows) {
+          const ev = evaluateRow(r);
+          if (ev.isGo) goHours++;
+          if (ev.bandWind.speed > maxWind) maxWind = ev.bandWind.speed;
+          if (r.gust > maxGust) maxGust = r.gust;
+          if (r.temp < minTemp) minTemp = r.temp;
+          if (r.temp > maxTemp) maxTemp = r.temp;
+          if (r.precipProb > maxPrecip) maxPrecip = r.precipProb;
+        }
+
+        const ratio = goHours / rows.length;
+        const badgeCls = ratio >= 0.6 ? 'go' : ratio > 0 ? 'partial' : 'nogo';
+        const isActive = state.rangeMode === `day:${dateKey}` ? 'active' : '';
+
+        return `
+          <button type="button" class="day-card ${isActive}" data-day="${dateKey}">
+            <div class="day-top">
+              <span class="day-name">${formatDayName(rows[0].dt, idx)}</span>
+              <span class="day-date">${formatShortDate(rows[0].dt)}</span>
+            </div>
+            <span class="day-badge ${badgeCls}">● ${goHours}/${rows.length} sa uygun</span>
+            <div class="day-metrics">
+              <span>Rüzgâr: ≤${maxWind.toFixed(1)} m/s</span>
+              <span>Sıc: ${Math.round(minTemp)}° / ${Math.round(maxTemp)}°</span>
+              <span>Yağış: %${maxPrecip}</span>
+            </div>
+          </button>
+        `;
+      })
+      .join('');
   }
 
   function renderAll() {
@@ -485,7 +722,8 @@
     dom.valSat.textContent = `${current.gnss.total}`;
     dom.subSat.textContent = `GPS ${current.gnss.gps} · GLO ${current.gnss.glo} · GAL ${current.gnss.gal} · BDS ${current.gnss.bds}`;
 
-    // 3. 48-Hour Table
+    // 3. 7-Day Daily Overview + Hourly Table
+    renderDailyStrip();
     renderForecastTable();
   }
 
@@ -495,15 +733,43 @@
     dotEl.className = `metric-status ${isOk ? 'ok' : 'bad'}`;
   }
 
+  function getActiveRangeRows() {
+    if (state.rangeMode === '48h') {
+      dom.forecastTitle.textContent = 'Saatlik tahmin (48 sa)';
+      return state.hourly.slice(0, 48).map((row, idx) => ({ row, idx }));
+    }
+    if (state.rangeMode === '7d') {
+      dom.forecastTitle.textContent = 'Saatlik tahmin (7 gün · 168 sa)';
+      return state.hourly.map((row, idx) => ({ row, idx }));
+    }
+    if (state.rangeMode.startsWith('day:')) {
+      const targetKey = state.rangeMode.slice(4);
+      const matched = [];
+      state.hourly.forEach((row, idx) => {
+        if (row.dateKey === targetKey) matched.push({ row, idx });
+      });
+      if (matched.length) {
+        dom.forecastTitle.textContent = `Saatlik tahmin (${formatShortDate(matched[0].row.dt)})`;
+      }
+      return matched;
+    }
+    return state.hourly.slice(0, 48).map((row, idx) => ({ row, idx }));
+  }
+
   function renderForecastTable() {
+    document.querySelectorAll('.range-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.range === state.rangeMode);
+    });
+
+    const slice = getActiveRangeRows();
     let goCount = 0;
-    const evaluated = state.hourly.map((row, idx) => {
+    const evaluated = slice.map(({ row, idx }) => {
       const ev = evaluateRow(row);
       if (ev.isGo) goCount++;
       return { row, ev, idx };
     });
 
-    dom.forecastSummary.textContent = `Önümüzdeki ${state.hourly.length} saatte ${goCount} saat uçuşa uygun · Satıra dokunarak detay gör`;
+    dom.forecastSummary.textContent = `Seçili aralıkta ${slice.length} saatten ${goCount} saat uçuşa uygun · Satıra dokunarak detay gör`;
 
     const filtered = evaluated.filter(({ ev }) => {
       if (state.filter === 'go') return ev.isGo;
@@ -571,7 +837,7 @@
   }
 
   /* ============================================================
-   * Data Loading Pipeline
+   * Data Loading Pipeline (168 Hours / 7 Days)
    * ============================================================ */
   async function loadAllData() {
     if (state.loading) return;
@@ -587,7 +853,6 @@
 
       const h = weather.hourly;
       const now = new Date();
-      // Find index closest to current hour
       let startIdx = 0;
       for (let i = 0; i < h.time.length; i++) {
         const dt = new Date(h.time[i]);
@@ -598,20 +863,23 @@
       }
 
       const rows = [];
-      const endIdx = Math.min(startIdx + 48, h.time.length);
+      const endIdx = Math.min(startIdx + 168, h.time.length);
       for (let i = startIdx; i < endIdx; i++) {
-        const iso = h.time[i]; // e.g. "2026-12-20T19:00"
+        const iso = h.time[i];
         const dt = new Date(iso);
+        const yyyy = dt.getFullYear();
         const mm = String(dt.getMonth() + 1).padStart(2, '0');
         const dd = String(dt.getDate()).padStart(2, '0');
         const hh = String(dt.getHours()).padStart(2, '0');
+        const dateKey = `${yyyy}-${mm}-${dd}`;
         const isFirstOfDay = i === startIdx || dt.getHours() === 0;
         const label = isFirstOfDay ? `${mm}-${dd} ${hh}:00` : `${hh}:00`;
-        const fullLabel = `${dd}.${mm}.${dt.getFullYear()} ${hh}:00`;
+        const fullLabel = `${dd}.${mm}.${yyyy} ${hh}:00`;
 
         rows.push({
           iso,
           dt,
+          dateKey,
           label,
           fullLabel,
           temp: h.temperature_2m[i] ?? 0,
@@ -645,8 +913,14 @@
     }
   }
 
+  function selectLocation(name, lat, lon) {
+    state.location = { name, lat, lon };
+    saveJSON(STORAGE_KEYS.location, state.location);
+    loadAllData();
+  }
+
   /* ============================================================
-   * Location Search & GPS
+   * Location & Facility Search + GPS
    * ============================================================ */
   let searchTimer = null;
 
@@ -657,7 +931,6 @@
       return;
     }
 
-    // Check direct lat, lon input (e.g. "39.93, 32.85")
     const coordMatch = q.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
     if (coordMatch) {
       const lat = parseFloat(coordMatch[1]);
@@ -674,35 +947,50 @@
       }
     }
 
+    // Match built-in Turkish aviation facilities first
+    const ql = q.toLowerCase();
+    const facMatches = AVIATION_FACILITIES.filter(
+      (f) => f.name.toLowerCase().includes(ql) || f.city.toLowerCase().includes(ql)
+    ).slice(0, 4);
+
+    let html = facMatches
+      .map(
+        (f) => `
+        <button type="button" class="search-item" data-lat="${f.lat}" data-lon="${f.lon}" data-name="${f.name.replace(/"/g, '&quot;')}">
+          <span>✈ ${f.name}</span>
+          <span class="search-item-sub">${f.city}</span>
+        </button>
+      `
+      )
+      .join('');
+
     try {
       const res = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=tr&format=json`
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=tr&format=json`
       );
-      if (!res.ok) return;
-      const data = await res.json();
-      const list = data.results || [];
-      if (!list.length) {
-        dom.searchResults.innerHTML = `<div class="search-item" style="color:var(--text-muted);cursor:default;">Sonuç bulunamadı</div>`;
-        dom.searchResults.classList.remove('hidden');
-        return;
+      if (res.ok) {
+        const data = await res.json();
+        const list = data.results || [];
+        html += list
+          .map((item) => {
+            const region = [item.admin1, item.country_code].filter(Boolean).join(', ');
+            const label = region ? `${item.name}, ${region}` : item.name;
+            return `
+              <button type="button" class="search-item" data-lat="${item.latitude}" data-lon="${item.longitude}" data-name="${label.replace(/"/g, '&quot;')}">
+                <span>${label}</span>
+                <span class="search-item-sub">${item.latitude.toFixed(2)}, ${item.longitude.toFixed(2)}</span>
+              </button>
+            `;
+          })
+          .join('');
       }
-
-      dom.searchResults.innerHTML = list
-        .map((item) => {
-          const region = [item.admin1, item.country_code].filter(Boolean).join(', ');
-          const label = region ? `${item.name}, ${region}` : item.name;
-          return `
-            <button type="button" class="search-item" data-lat="${item.latitude}" data-lon="${item.longitude}" data-name="${label.replace(/"/g, '&quot;')}">
-              <span>${label}</span>
-              <span class="search-item-sub">${item.latitude.toFixed(2)}, ${item.longitude.toFixed(2)}</span>
-            </button>
-          `;
-        })
-        .join('');
-      dom.searchResults.classList.remove('hidden');
     } catch {
-      // Ignore autocomplete network errors
+      // Keep facility matches if geocoding fails
     }
+
+    dom.searchResults.innerHTML =
+      html || `<div class="search-item" style="color:var(--text-muted);cursor:default;">Sonuç bulunamadı</div>`;
+    dom.searchResults.classList.remove('hidden');
   }
 
   function useGpsLocation() {
@@ -715,23 +1003,29 @@
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        state.location = {
-          name: 'GPS Konumum',
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude
-        };
-        saveJSON(STORAGE_KEYS.location, state.location);
         dom.btnGps.disabled = false;
         dom.btnGps.querySelector('span').textContent = 'Konumum';
-        loadAllData();
+        selectLocation('GPS Konumum', pos.coords.latitude, pos.coords.longitude);
       },
       (err) => {
         dom.btnGps.disabled = false;
         dom.btnGps.querySelector('span').textContent = 'Konumum';
-        alert(`Konum alınamadı (${err.message}). Şehir arama kutusunu kullanabilirsiniz.`);
+        alert(`Konum alınamadı (${err.message}). Tesis listesinden veya arama kutusundan seçim yapabilirsiniz.`);
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
+  }
+
+  function saveCurrentAsFavorite() {
+    const label = prompt('Bu uçuş noktasına kısa bir isim ver:', state.location.name);
+    if (!label || !label.trim()) return;
+    const clean = label.trim();
+    state.favorites = [
+      { short: clean.slice(0, 22), name: clean, lat: state.location.lat, lon: state.location.lon },
+      ...state.favorites.filter((f) => f.name !== clean)
+    ].slice(0, 8);
+    saveJSON(STORAGE_KEYS.favorites, state.favorites);
+    renderFacilitiesChips();
   }
 
   /* ============================================================
@@ -767,31 +1061,52 @@
   function bindEvents() {
     dom.btnRefresh.addEventListener('click', loadAllData);
     dom.btnGps.addEventListener('click', useGpsLocation);
+    dom.btnSaveFav.addEventListener('click', saveCurrentAsFavorite);
 
-    // Search input
+    // Search
     dom.citySearch.addEventListener('input', (e) => {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => searchCity(e.target.value), 260);
+      searchTimer = setTimeout(() => searchCity(e.target.value), 240);
     });
 
     dom.searchResults.addEventListener('click', (e) => {
       const btn = e.target.closest('.search-item[data-lat]');
       if (!btn) return;
-      state.location = {
-        name: btn.dataset.name,
-        lat: parseFloat(btn.dataset.lat),
-        lon: parseFloat(btn.dataset.lon)
-      };
-      saveJSON(STORAGE_KEYS.location, state.location);
       dom.citySearch.value = '';
       dom.searchResults.classList.add('hidden');
-      loadAllData();
+      selectLocation(btn.dataset.name, parseFloat(btn.dataset.lat), parseFloat(btn.dataset.lon));
     });
 
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.search-wrap')) {
         dom.searchResults.classList.add('hidden');
       }
+    });
+
+    // Facility chips
+    dom.facilitiesChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.fac-chip[data-lat]');
+      if (!chip) return;
+      selectLocation(chip.dataset.name, parseFloat(chip.dataset.lat), parseFloat(chip.dataset.lon));
+    });
+
+    // All facilities modal
+    dom.btnAllFacilities.addEventListener('click', () => {
+      dom.facFilterInput.value = '';
+      renderFacilitiesModalList('');
+      dom.facilitiesModal.classList.remove('hidden');
+    });
+
+    dom.facFilterInput.addEventListener('input', (e) => renderFacilitiesModalList(e.target.value));
+    dom.facModalList.addEventListener('click', (e) => {
+      const item = e.target.closest('.fac-item[data-lat]');
+      if (!item) return;
+      dom.facilitiesModal.classList.add('hidden');
+      selectLocation(item.dataset.name, parseFloat(item.dataset.lat), parseFloat(item.dataset.lon));
+    });
+    dom.btnCloseFacModal.addEventListener('click', () => dom.facilitiesModal.classList.add('hidden'));
+    dom.facilitiesModal.addEventListener('click', (e) => {
+      if (e.target === dom.facilitiesModal) dom.facilitiesModal.classList.add('hidden');
     });
 
     // Wind band selector
@@ -801,6 +1116,24 @@
         saveJSON(STORAGE_KEYS.band, state.band);
         renderAll();
       });
+    });
+
+    // 7-day range buttons & daily cards
+    document.querySelectorAll('.range-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.rangeMode = btn.dataset.range;
+        renderDailyStrip();
+        renderForecastTable();
+      });
+    });
+
+    dom.dailyStrip.addEventListener('click', (e) => {
+      const card = e.target.closest('.day-card[data-day]');
+      if (!card) return;
+      const targetMode = `day:${card.dataset.day}`;
+      state.rangeMode = state.rangeMode === targetMode ? '48h' : targetMode;
+      renderDailyStrip();
+      renderForecastTable();
     });
 
     // Limits collapsible
@@ -869,19 +1202,25 @@
       if (e.target === dom.hourModal) dom.hourModal.classList.add('hidden');
     });
 
-    // PWA Install prompt
+    // PWA Install prompt + fallback guide modal
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredInstallPrompt = e;
-      dom.btnInstallPwa.classList.remove('hidden');
     });
 
     dom.btnInstallPwa.addEventListener('click', async () => {
-      if (!state.deferredInstallPrompt) return;
-      state.deferredInstallPrompt.prompt();
-      await state.deferredInstallPrompt.userChoice;
-      state.deferredInstallPrompt = null;
-      dom.btnInstallPwa.classList.add('hidden');
+      if (state.deferredInstallPrompt) {
+        state.deferredInstallPrompt.prompt();
+        await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+      } else {
+        dom.installModal.classList.remove('hidden');
+      }
+    });
+
+    dom.btnCloseInstModal.addEventListener('click', () => dom.installModal.classList.add('hidden'));
+    dom.installModal.addEventListener('click', (e) => {
+      if (e.target === dom.installModal) dom.installModal.classList.add('hidden');
     });
   }
 

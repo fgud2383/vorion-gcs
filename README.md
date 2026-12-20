@@ -1,25 +1,31 @@
-# Vorion GCS — Mobil İHA Uçuş Havası & Hava Sahası Paneli
+# Vorion GCS — 7 Günlük İHA Uçuş Havası & Hava Sahası Paneli
 
-**Vorion GCS**, İHA / drone pilotları için geliştirilmiş, telefona kurulabilir (**PWA**) ve sıfır kurulum gerektiren **48 saatlik uçuş uygunluk** uygulamasıdır.
+<p align="center">
+  <img src="./icons/icon-192.png" alt="Vorion GCS Logo" width="110" />
+</p>
+
+**Vorion GCS**, İHA ve drone pilotları için geliştirilmiş; hem **PC (Windows / macOS / Linux)** hem de **Telefon (Android / iOS)** üzerine kurulabilen (**PWA**) **7 günlük uçuş uygunluk** uygulamasıdır.
+
+🌐 **Canlı Uygulama:** https://fgud2383.github.io/vorion-gcs/
 
 ## Özellikler
-- **Direkt Uçuş Kararı (Go / No-Go):** Seçtiğin konuma ve kendi uçuş limitlerine göre anlık **`Uçuşa uygun`** veya **`Uçuşa uygun değil`** değerlendirmesi.
-- **Çoklu İrtifa Rüzgâr Bantları:** `10 m`, `80 m` ve `120 m` rüzgâr hızı & yönü + ani rüzgâr hamleleri (`Gust`).
-- **Canlı Uzay Havası (Kp İndeksi):** NOAA SWPC üzerinden 48 saatlik jeomanyetik fırtına (Kp) tahmini.
-- **GNSS Görünür Uydu Modeli:** GPS, GLONASS, Galileo ve BeiDou için konuma ve saate göre ≥10° elevasyondaki görünür uydu hesabı.
-- **Kişisel Uçuş Limitleri:** Hazır İHA profilleri (*Mini / Hobi*, *Standart Multirotor*, *Sabit Kanat / Pro*) veya özel limit girişi (tarayıcıda saklanır).
-- **48 Saatlik Tahmin Tablosu:** Uygun / Uygun değil filtresi ve satıra dokununca saatlik detay penceresi.
-- **Mobil & PWA Desteği:** Telefonun GPS konumunu tek dokunuşla alır; iOS Safari (*Ana Ekrana Ekle*) ve Android Chrome (*Uygulamayı Yükle*) üzerinden yerel uygulama gibi çalışır.
+- **7 Günlük (168 Saat) Tahmin & Günlük Özet:** Önümüzdeki 7 günün her biri için kaç saatin uçuşa uygun olduğunu tek bakışta görün; bir güne dokunarak o günün saatlik penceresini filtreleyin.
+- **Türkiye Havacılık Tesisleri & Pistler:** **Manisa Havacılık Sporları Tesisi**, Manisa Spil/Kırtık, İstanbul Hezarfen, THK İnönü, Sivrihisar Havacılık Merkezi, Selçuk Efes, Bursa Yunuseli, Antalya Karain, Orhanlı, Ankara Gölbaşı, THK Türkkuşu ve Çorlu tek dokunuşla hazır! Ayrıca kendi uçuş noktalarınızı favori olarak kaydedebilirsiniz.
+- **Direkt Uçuş Kararı (Go / No-Go):** Seçilen rüzgâr bandına (`10 m / 80 m / 120 m`) ve kendi limitlerinize göre anlık **`Uçuşa uygun`** / **`Uçuşa uygun değil`** değerlendirmesi.
+- **Canlı Uzay Havası & GNSS:** NOAA SWPC **Kp indeksi** + GPS, GLONASS, Galileo ve BeiDou görünür uydu hesabı.
+- **Kişisel Uçuş Limitleri:** Hazır İHA profilleri (*Mini / Hobi*, *Standart Multirotor*, *Sabit Kanat / Pro*) veya özel limit girişi.
 - **SHGM İHA Hızlı Bağlantısı:** Uçuş öncesi resmi hava sahası ve NOTAM kontrolü için hızlı erişim.
 
-## Veri Kaynakları
-- **Meteoroloji:** [Open-Meteo API](https://open-meteo.com/) (ücretsiz, API anahtarı gerektirmez)
-- **Kp İndeksi:** [NOAA SWPC](https://www.swpc.noaa.gov/)
-- **GNSS Uydu Görünürlüğü:** Walker takımyıldızı yörünge modeli (GPS, GLONASS, Galileo, BeiDou)
+## Kurulum (PC & Telefon)
 
-## Telefonda Kullanım
-GitHub Pages üzerinden yayına alındığında tarayıcıdan bağlantıyı açıp:
-- **Android (Chrome):** Sağ üst menü → **Uygulamayı yükle** / **Ana ekrana ekle**
-- **iOS (Safari):** Paylaş butonu → **Ana Ekrana Ekle**
+### 💻 Windows PC
+1. **Releases** bölümünden `Vorion-GCS-Windows-v1.0.0.zip` dosyasını indirip klasöre çıkarın ve **`Vorion-GCS-Kur.bat`** dosyasına çift tıklayın (Masaüstü ve Başlat Menüsü kısayolunu Vorion logosuyla otomatik oluşturur).
+2. *Alternatif (Tüm PC'ler):* https://fgud2383.github.io/vorion-gcs/ adresini Chrome veya Edge ile açıp sağ üstteki **Yükle** butonuna tıklayın.
+
+### 📱 Android (Chrome)
+- https://fgud2383.github.io/vorion-gcs/ adresini açın → **Yükle** butonuna (veya sağ üst menüden **Uygulamayı yükle / Ana ekrana ekle**) dokunun.
+
+### 🍎 iPhone / iPad (Safari)
+- https://fgud2383.github.io/vorion-gcs/ adresini Safari ile açın → **Paylaş** simgesi → **Ana Ekrana Ekle**.
 
 > ⚠️ **Uyarı:** Bu uygulama bilgi ve ön değerlendirme amaçlıdır, resmi havacılık verisi yerine geçmez. Uçmadan önce SHGM İHA sistemini ve NOTAM'ları kontrol edin. Son karar her zaman pilota aittir.

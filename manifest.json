@@ -1,19 +1,33 @@
 {
-  "name": "Vorion GCS — İHA Uçuş Havası & Hava Sahası",
+  "name": "Vorion GCS — 7 Günlük İHA Uçuş Havası & Hava Sahası",
   "short_name": "Vorion GCS",
-  "description": "Vorion GCS: İHA ve drone pilotları için 48 saatlik rüzgâr, hamle, yağış, Kp indeksi ve GNSS uydu uçuş uygunluk paneli.",
+  "description": "Vorion GCS: İHA ve drone pilotları için 7 günlük rüzgâr, hamle, yağış, Kp indeksi, GNSS uydu ve Türkiye havacılık tesisleri uçuş uygunluk paneli.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#0b0f17",
   "theme_color": "#0b0f17",
   "lang": "tr",
+  "categories": ["weather", "navigation", "utilities"],
   "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
