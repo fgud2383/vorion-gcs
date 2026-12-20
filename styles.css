@@ -1,18 +1,18 @@
 :root {
-  --bg: #0b0f17;
-  --bg-card: #111622;
-  --bg-elevated: #161d2d;
-  --bg-input: #0e131e;
-  --border: #222c40;
-  --border-strong: #2f3d58;
+  --bg: #050507;
+  --bg-card: #0c0d11;
+  --bg-elevated: #14151c;
+  --bg-input: #08090c;
+  --border: #23221d;
+  --border-strong: #3a3424;
 
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text: #f8fafc;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
 
-  --accent: #ff6b00;
-  --accent-soft: rgba(255, 107, 0, 0.14);
-  --accent-border: rgba(255, 107, 0, 0.45);
+  --accent: #f5a000;
+  --accent-soft: rgba(245, 160, 0, 0.14);
+  --accent-border: rgba(245, 160, 0, 0.48);
 
   --green: #10b981;
   --green-bg: rgba(16, 185, 129, 0.14);
@@ -65,7 +65,7 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 15, 23, 0.88);
+  background: rgba(5, 5, 7, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -153,11 +153,11 @@ html, body {
 .btn-primary {
   background: var(--accent-soft);
   border-color: var(--accent-border);
-  color: #ff944d;
+  color: #ffc145;
 }
 
 .btn-primary:hover {
-  background: rgba(255, 107, 0, 0.24);
+  background: rgba(245, 160, 0, 0.24);
   border-color: var(--accent);
   color: #fff;
 }
@@ -353,7 +353,7 @@ html, body {
 .band-btn.active {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: #ff944d;
+  color: #ffc145;
 }
 
 /* Aviation Facilities Quick Bar */
@@ -400,7 +400,7 @@ html, body {
 }
 
 .accent-link {
-  color: #ff944d;
+  color: #ffc145;
 }
 
 .facilities-chips {
@@ -437,7 +437,7 @@ html, body {
 .fac-chip.active {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: #ff944d;
+  color: #ffc145;
 }
 
 .fac-chip-fav {
@@ -477,7 +477,7 @@ html, body {
 
 .range-btn.active {
   background: var(--accent-soft);
-  color: #ff944d;
+  color: #ffc145;
 }
 
 .daily-strip {
@@ -932,7 +932,7 @@ html, body {
 }
 
 .metric-card.active-band .metric-tag {
-  color: #ff944d;
+  color: #ffc145;
   background: var(--accent-soft);
 }
 
@@ -1047,7 +1047,7 @@ html, body {
 .preset-chip.active {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: #ff944d;
+  color: #ffc145;
 }
 
 .preset-reset {

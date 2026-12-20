@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vorion-gcs-v3';
+const CACHE_NAME = 'vorion-gcs-v4';
 const ASSETS = [
   './',
   './index.html',
