@@ -1,11 +1,12 @@
-const CACHE_NAME = 'vorion-gcs-v4';
+const CACHE_NAME = 'vorion-gcs-v5';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon.svg',
+  './favicon.ico',
+  './icons/favicon-32.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
