@@ -2,9 +2,9 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    limits: 'lunar_ucus_limits_v1',
-    location: 'lunar_ucus_location_v1',
-    band: 'lunar_ucus_band_v1'
+    limits: 'vorion_gcs_limits_v1',
+    location: 'vorion_gcs_location_v1',
+    band: 'vorion_gcs_band_v1'
   };
 
   const DEFAULT_LOCATION = {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lunar-ucus-havasi-v1';
+const CACHE_NAME = 'vorion-gcs-v2';
 const ASSETS = [
   './',
   './index.html',

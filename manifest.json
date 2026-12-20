@@ -1,7 +1,7 @@
 {
-  "name": "Lunar Uçuş Havası — İHA Hava & Hava Sahası",
-  "short_name": "Uçuş Havası",
-  "description": "İHA ve drone pilotları için 48 saatlik rüzgâr, hamle, yağış, Kp indeksi ve GNSS uydu uçuş uygunluk paneli.",
+  "name": "Vorion GCS — İHA Uçuş Havası & Hava Sahası",
+  "short_name": "Vorion GCS",
+  "description": "Vorion GCS: İHA ve drone pilotları için 48 saatlik rüzgâr, hamle, yağış, Kp indeksi ve GNSS uydu uçuş uygunluk paneli.",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait-primary",

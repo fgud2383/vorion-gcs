@@ -1,6 +1,6 @@
-# Lunar Uçuş Havası — Mobil İHA Hava & Hava Sahası Paneli
+# Vorion GCS — Mobil İHA Uçuş Havası & Hava Sahası Paneli
 
-İHA / drone pilotları için geliştirilmiş, telefona kurulabilir (**PWA**) ve sıfır kurulum gerektiren **48 saatlik uçuş uygunluk** uygulaması.
+**Vorion GCS**, İHA / drone pilotları için geliştirilmiş, telefona kurulabilir (**PWA**) ve sıfır kurulum gerektiren **48 saatlik uçuş uygunluk** uygulamasıdır.
 
 ## Özellikler
 - **Direkt Uçuş Kararı (Go / No-Go):** Seçtiğin konuma ve kendi uçuş limitlerine göre anlık **`Uçuşa uygun`** veya **`Uçuşa uygun değil`** değerlendirmesi.
